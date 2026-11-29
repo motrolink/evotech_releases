@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "release_id": "evotech12/2026.11.29_3331707444_2bf02caf",
+  "board": "evotech12",
+  "channel": "dev",
+  "full_signature": "rusEFI motrolink_dev.2026.11.29.evotech12.3331707444",
+  "build_id": "2bf02caf",
+  "git_commit": "2bf02caf488419b987b2d20bbbb2712341c09a43",
+  "dirty": true,
+  "built_at": "2026-11-29T21:54:04Z",
+  "flash_data_version": 261111,
+  "bin_sha256": "9e90f27a38812457528a33ac084f02550bc1bf6084963dc4ea56459f5464fd23",
+  "notes_kind": "preview",
+  "title": "",
+  "summary": "",
+  "base": {
+    "release_id": "evotech12/2026.11.23_2999655129_ac4c1b9d",
+    "flash_data_version": 261111
+  },
+  "entries": [
+    {
+      "id": "bomba-sandero-curva-velocidade",
+      "tipo": "novo",
+      "publico": "usuario",
+      "titulo": "Bomba de direção do Sandero por velocidade e menu Acessórios CAN",
+      "descricao": "A bomba de direção eletro-hidráulica do Sandero agora segue uma curva de 5 pontos por velocidade (mais\nassistência em manobra, menos na estrada). Sem sinal de velocidade, a ECU usa o primeiro ponto da curva.\nA bomba e a emulação de painel saíram do diálogo CAN Bus para o novo grupo \"Acessórios CAN\" no menu CAN-bus.\nMapas antigos continuam mandando o mesmo valor fixo de antes até a curva ser ajustada.",
+      "mapa": {
+        "impacto": "campos_novos",
+        "campos": [],
+        "acao": ""
+      },
+      "added_at": "2026-11-29T21:51:20Z"
+    },
+    {
+      "id": "evonet-chave-sem-reescuta",
+      "tipo": "melhoria",
+      "publico": "usuario",
+      "titulo": "Dados da evoNet na tela logo ao ligar a chave",
+      "descricao": "Com a ECU em positivo permanente, a cada chave ela esperava 2,5 s escutando o barramento antes de mandar os\ndados da evoNet, e a WideLink/OBDLink ficava esse tempo sem dados. Agora a escuta completa só acontece na\nprimeira chave depois de a ECU ser energizada (ou ao voltar do modo Fixo). Nas chaves seguintes a ECU usa na hora\no bloco de IDs já validado e, durante os mesmos 2,5 s, um único quadro de outro módulo nesse bloco já faz a troca,\ncomo a escuta faria.",
+      "mapa": {
+        "impacto": "nenhum",
+        "campos": [],
+        "acao": ""
+      },
+      "added_at": "2026-11-29T21:33:41Z"
+    }
+  ],
+  "map_diff": {
+    "config_reset": false,
+    "page_size": {
+      "from": 30072,
+      "to": 30072
+    },
+    "added": [
+      {
+        "name": "sanderoPumpSpeedBins",
+        "kind": "array",
+        "units": "km/h"
+      },
+      {
+        "name": "sanderoPumpSpeedValues",
+        "kind": "array",
+        "units": ""
+      }
+    ],
+    "removed": [],
+    "rescaled": [],
+    "retyped": [],
+    "reshaped": [
+      {
+        "name": "unusedTpsTimingCorrPad",
+        "from": "[287]",
+        "to": "[277]"
+      }
+    ],
+    "output_channels_moved": false
+  }
+}
