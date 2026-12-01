@@ -2,6 +2,28 @@
   "schema": 2,
   "releases": [
     {
+      "timestamp": "2026-12-01T14:01:42.986329+00:00",
+      "signature": "1845129207",
+      "hardware": "evotech12",
+      "date": "2026.12.01",
+      "environment": "dev",
+      "ini_path": "evotech12/2026.12.01_1845129207_78c2e5ed/evotech_evotech12.ini",
+      "full_signature": "rusEFI motrolink_dev.2026.12.01.evotech12.1845129207",
+      "translation_path": "evotech12/2026.12.01_1845129207_78c2e5ed/ini_strings_pt-BR.json",
+      "script_api_path": "evotech12/2026.12.01_1845129207_78c2e5ed/script_api_evotech12.json",
+      "wizard_path": "evotech12/2026.12.01_1845129207_78c2e5ed/setup_wizard_evotech12.json",
+      "release_id": "evotech12/2026.12.01_1845129207_78c2e5ed",
+      "build_id": "78c2e5ed",
+      "git_commit": "78c2e5ed8cd00d95841073354a6c61cbe744e54e",
+      "flash_data_version": 261111,
+      "bin_path": "evotech12/2026.12.01_1845129207_78c2e5ed/rusefi.bin",
+      "bin_sha256": "6ba06aa42792f2bd6981d89e15dcd310f6dc06c9ff2b23cd7aeaaed38bac4357",
+      "has_notes": true,
+      "notes_kind": "preview",
+      "notes_path": "evotech12/2026.12.01_1845129207_78c2e5ed/release.json",
+      "title": ""
+    },
+    {
       "timestamp": "2026-12-01T12:52:58.991527+00:00",
       "signature": "1845129207",
       "hardware": "evotech12",
