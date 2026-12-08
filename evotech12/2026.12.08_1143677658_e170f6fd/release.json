@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "release_id": "evotech12/2026.12.08_1143677658_e170f6fd",
+  "board": "evotech12",
+  "channel": "dev",
+  "full_signature": "rusEFI motrolink_dev.2026.12.08.evotech12.1143677658",
+  "build_id": "e170f6fd",
+  "git_commit": "e170f6fd1c30d4d16b6ea2205f5e81e8568b0d06",
+  "dirty": false,
+  "built_at": "2026-12-08T18:11:46Z",
+  "flash_data_version": 261111,
+  "bin_sha256": "a87a27425184bdffe72c2682f3e9756c9b3701b1423aa36de4e696490f9f3d54",
+  "notes_kind": "preview",
+  "title": "",
+  "summary": "",
+  "base": {
+    "release_id": "evotech12/2026.12.08_1143677658_b0e484b6",
+    "flash_data_version": 261111
+  },
+  "entries": [
+    {
+      "id": "evonet-multino",
+      "tipo": "novo",
+      "publico": "usuario",
+      "titulo": "WideLink e OBDLink juntas na mesma evoNet, sem uma atrapalhar a outra",
+      "descricao": "A ECU passa a falar a evoNet 1.6: cada aparelho ligado na evoNet (WideLink, OBDLink e outros) se\nidentifica e a ECU guarda o que cada um pediu para ler. Ela transmite a soma dos pedidos de quem\nestá ligado, sem repetir canais em comum, e um aparelho que sai ou é desligado deixa de levar embora\nos canais que o outro usa. Antes, o último aparelho a pedir dados trocava o que o outro recebia, e\nos dois ficavam brigando. Aparelhos antigos (evoNet 1.5) continuam funcionando como antes, mas\ndois aparelhos antigos juntos ainda brigam: para usar os dois ao mesmo tempo, atualize pelo menos\num deles para a versão com evoNet 1.6. O comando evonetstat passa a listar os aparelhos conectados.",
+      "mapa": {
+        "impacto": "nenhum",
+        "campos": [],
+        "acao": ""
+      },
+      "issue": 54,
+      "added_at": "2026-12-08T18:09:46Z"
+    }
+  ],
+  "map_diff": {
+    "config_reset": false,
+    "page_size": {
+      "from": 30072,
+      "to": 30072
+    },
+    "added": [],
+    "removed": [],
+    "rescaled": [],
+    "retyped": [],
+    "reshaped": [],
+    "output_channels_moved": false
+  }
+}
