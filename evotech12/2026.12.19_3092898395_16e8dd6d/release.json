@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "release_id": "evotech12/2026.12.19_3092898395_16e8dd6d",
+  "board": "evotech12",
+  "channel": "dev",
+  "full_signature": "rusEFI motrolink_dev.2026.12.19.evotech12.3092898395",
+  "build_id": "16e8dd6d",
+  "git_commit": "16e8dd6d18ef2f3c2a211bd4ff490b32c14ace3b",
+  "dirty": true,
+  "built_at": "2026-12-19T14:24:40Z",
+  "flash_data_version": 261111,
+  "bin_sha256": "ebeaf5396e7af2603877fa9cba61a8387c76fb0d13e6672dac632224b0b1549c",
+  "notes_kind": "preview",
+  "title": "",
+  "summary": "",
+  "base": {
+    "release_id": "evotech12/2026.12.19_3092898395_ea09d610",
+    "flash_data_version": 261111
+  },
+  "entries": [
+    {
+      "id": "can-barramento-por-servico",
+      "tipo": "novo",
+      "publico": "usuario",
+      "titulo": "Escolha CAN1 ou CAN2 para evoNet, painel, bomba e TunerStudio",
+      "descricao": "Nas placas com duas redes CAN, evoNet, TunerStudio por CAN, emulação de painel, bomba de direção do\nSandero e estado da placa ganham um campo para escolher CAN1 ou CAN2. De fábrica tudo continua na\nCAN1. evoNet e TunerStudio por CAN só trocam depois de desligar e ligar a ECU. Corrige também a\nevoTech 4, que parava em erro crítico se o broadcast Evotech estivesse marcado para a CAN2, que ela não\ntem: agora ele sai pela CAN1.",
+      "mapa": {
+        "impacto": "revisar",
+        "campos": [
+          "evoNetOnSecondBus",
+          "tsCanOnSecondBus",
+          "dashOnSecondBus",
+          "sanderoPumpOnSecondBus",
+          "boardStateOnSecondBus"
+        ],
+        "acao": "Só para quem usa o painel AiM na CAN2: marque CAN2 no campo novo CAN do painel. Nos outros casos nada muda."
+      },
+      "added_at": "2026-12-19T14:04:31Z"
+    },
+    {
+      "id": "evonet-multino",
+      "tipo": "novo",
+      "publico": "usuario",
+      "titulo": "WideLink e OBDLink juntas na mesma evoNet, sem uma atrapalhar a outra",
+      "descricao": "A ECU passa a falar a evoNet 1.6: cada aparelho ligado na evoNet (WideLink, OBDLink e outros) se\nidentifica e a ECU guarda o que cada um pediu para ler. Ela transmite a soma dos pedidos de quem\nestá ligado, sem repetir canais em comum, e um aparelho que sai ou é desligado deixa de levar embora\nos canais que o outro usa. Antes, o último aparelho a pedir dados trocava o que o outro recebia, e\nos dois ficavam brigando. Aparelhos antigos (evoNet 1.5) continuam funcionando como antes, mas\ndois aparelhos antigos juntos ainda brigam: para usar os dois ao mesmo tempo, atualize pelo menos\num deles para a versão com evoNet 1.6. O comando evonetstat passa a listar os aparelhos conectados.",
+      "mapa": {
+        "impacto": "nenhum",
+        "campos": [],
+        "acao": ""
+      },
+      "issue": 54,
+      "added_at": "2026-12-08T18:09:46Z"
+    },
+    {
+      "id": "issue-55-ventoinhas-ac",
+      "tipo": "novo",
+      "publico": "usuario",
+      "titulo": "Ventoinhas com A/C pela temperatura do ar, sem precisar de PWM",
+      "descricao": "Com o ar-condicionado ligado, cada ventoinha comum (liga/desliga) pode ter a sua temperatura do ar para entrar: por exemplo, a 1 acima de 20 °C e a 2 só acima de 32 °C. Você escolhe o sensor (temperatura ambiente ou do ar de admissão) e, se ele falhar, as ventoinhas ligam.\nQuem tem sensor de pressão do A/C também pode definir uma pressão que liga as ventoinhas habilitadas com o A/C, mesmo com ar frio ou com o compressor já cortado.\nAs telas foram organizadas: a tela Controle do Ventilador mostra as duas ventoinhas e a proteção térmica, e tudo o que depende do A/C fica em Ventiladores com A/C. As opções novas vêm desligadas.",
+      "mapa": {
+        "impacto": "campos_novos",
+        "campos": [
+          "fanAcByAirTempEnable",
+          "fan1AcOnAirTemp",
+          "fan2AcOnAirTemp",
+          "fanAcPressureOn"
+        ],
+        "acao": ""
+      },
+      "issue": 55,
+      "added_at": "2026-12-13T21:32:58Z"
+    },
+    {
+      "id": "bomba-sandero-programacao",
+      "tipo": "melhoria",
+      "publico": "usuario",
+      "titulo": "Bomba do Sandero com botão de programação",
+      "descricao": "A bomba de direção do Sandero recebe o tempo todo as três mensagens de que precisa (0x1F6, 0x2C6 e 0x0C6). A\nversão de testes de 19/12/2026 (ea09d610) não mandava a 0x2C6; quem a instalou deve atualizar. A\nsessão de diagnóstico, que ficava o tempo todo na rede, virou o botão Programar bomba, usado com a\nignição ligada e o motor parado, com o resultado na tela. Em mapas novos a curva da bomba vem com 55 em\ntodas as velocidades; um mapa já salvo mantém a curva que tem.",
+      "mapa": {
+        "impacto": "campos_novos",
+        "campos": [
+          "sanderoPumpSpeedValues"
+        ],
+        "acao": ""
+      },
+      "added_at": "2026-12-19T14:04:31Z"
+    },
+    {
+      "id": "issue-55-ventoinha-pwm-sensor",
+      "tipo": "correcao",
+      "publico": "usuario",
+      "titulo": "Ventoinha PWM com A/C: sensor de ar com falha não reduz mais a ventilação",
+      "descricao": "Com o A/C ligado e o sensor de temperatura do ar com falha ou não instalado, a ventoinha 1 em modo PWM assumia 25 °C e podia girar devagar num dia quente. Agora usa o ponto mais quente da curva de duty mínimo do A/C. Se ela passar a girar mais forte com o A/C ligado, confira se o sensor escolhido na tela Ventiladores com A/C existe no carro.",
+      "mapa": {
+        "impacto": "nenhum",
+        "campos": [],
+        "acao": ""
+      },
+      "issue": 55,
+      "added_at": "2026-12-13T21:32:58Z"
+    }
+  ],
+  "map_diff": {
+    "config_reset": false,
+    "page_size": {
+      "from": 30072,
+      "to": 30072
+    },
+    "added": [],
+    "removed": [],
+    "rescaled": [],
+    "retyped": [],
+    "reshaped": [],
+    "output_channels_moved": false
+  }
+}
