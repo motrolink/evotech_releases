@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "release_id": "evotech12/2026.12.29_1489008120_92ca39ca",
+  "board": "evotech12",
+  "channel": "dev",
+  "full_signature": "rusEFI motrolink_dev.2026.12.29.evotech12.1489008120",
+  "build_id": "92ca39ca",
+  "git_commit": "92ca39ca27be1c3496c6ecfb57309216e5e9a612",
+  "dirty": false,
+  "built_at": "2026-12-29T23:33:07Z",
+  "flash_data_version": 261111,
+  "bin_sha256": "0fa476117f3129b0badd182619b815e208519fa3bca7a03bb54e85023e69dd71",
+  "notes_kind": "preview",
+  "title": "",
+  "summary": "",
+  "base": {
+    "release_id": "evotech12/2026.12.29_1489008120_ef455696",
+    "flash_data_version": 261111
+  },
+  "entries": [
+    {
+      "id": "can-barramento-por-servico",
+      "tipo": "novo",
+      "publico": "usuario",
+      "titulo": "Escolha CAN1 ou CAN2 para evoNet, painel, bomba e TunerStudio",
+      "descricao": "Nas placas com duas redes CAN, evoNet, TunerStudio por CAN, emulação de painel, bomba de direção do\nSandero e estado da placa ganham um campo para escolher CAN1 ou CAN2. De fábrica tudo continua na\nCAN1. evoNet e TunerStudio por CAN só trocam depois de desligar e ligar a ECU. Corrige também a\nevoTech 4, que parava em erro crítico se o broadcast Evotech estivesse marcado para a CAN2, que ela não\ntem: agora ele sai pela CAN1.",
+      "mapa": {
+        "impacto": "revisar",
+        "campos": [
+          "evoNetOnSecondBus",
+          "tsCanOnSecondBus",
+          "dashOnSecondBus",
+          "sanderoPumpOnSecondBus",
+          "boardStateOnSecondBus"
+        ],
+        "acao": "Só para quem usa o painel AiM na CAN2: marque CAN2 no campo novo CAN do painel. Nos outros casos nada muda."
+      },
+      "added_at": "2026-12-19T14:04:31Z"
+    },
+    {
+      "id": "evonet-multino",
+      "tipo": "novo",
+      "publico": "usuario",
+      "titulo": "WideLink e OBDLink juntas na mesma evoNet, sem uma atrapalhar a outra",
+      "descricao": "A ECU passa a falar a evoNet 1.6: cada aparelho ligado na evoNet (WideLink, OBDLink e outros) se\nidentifica e a ECU guarda o que cada um pediu para ler. Ela transmite a soma dos pedidos de quem\nestá ligado, sem repetir canais em comum, e um aparelho que sai ou é desligado deixa de levar embora\nos canais que o outro usa. Antes, o último aparelho a pedir dados trocava o que o outro recebia, e\nos dois ficavam brigando. Aparelhos antigos (evoNet 1.5) continuam funcionando como antes, mas\ndois aparelhos antigos juntos ainda brigam: para usar os dois ao mesmo tempo, atualize pelo menos\num deles para a versão com evoNet 1.6. O comando evonetstat passa a listar os aparelhos conectados.",
+      "mapa": {
+        "impacto": "nenhum",
+        "campos": [],
+        "acao": ""
+      },
+      "issue": 54,
+      "added_at": "2026-12-08T18:09:46Z"
+    },
+    {
+      "id": "evonet-shift-light",
+      "tipo": "novo",
+      "publico": "usuario",
+      "titulo": "Shift light da WideLink ajustado no Manager",
+      "descricao": "Em Barramento CAN, junto da evoNet, dá para ligar o shift light da WideLink e escolher o giro. A mudança\nvale na hora. Precisa de uma WideLink com a versão que entende esse ajuste; as anteriores continuam como\nestão. Vem desligado. O alerta de velocidade é ajustado na própria WideLink.",
+      "mapa": {
+        "impacto": "revisar",
+        "campos": [
+          "evoNetShiftLightEnabled",
+          "evoNetShiftLightRpm"
+        ],
+        "acao": "Num mapa salvo antes desta versão, confira o giro antes de ligar o shift light: o campo pode mostrar qualquer número."
+      },
+      "added_at": "2026-12-19T15:43:25Z"
+    },
+    {
+      "id": "fase-automatica-do-motor",
+      "tipo": "novo",
+      "publico": "usuario",
+      "titulo": "Fase do motor aprendida pela própria ECU",
+      "descricao": "A ECU pode descobrir sozinha qual volta do virabrequim é qual, com ou sem sensor de fase. Em marcha lenta ela corta um injetor por cerca de dois segundos, observa a rotação e repete com outro cilindro. Motores de 3 e 5 cilindros com uma bobina por cilindro partem sem fase, aprendem e passam para sequencial. Roda simétrica precisa do sensor de fase. Vem desligada, em Manual, e ainda não foi validada em veículo.",
+      "mapa": {
+        "impacto": "campos_novos",
+        "campos": [
+          "phaseLearnMode",
+          "phaseLearnMinClt"
+        ],
+        "acao": ""
+      },
+      "added_at": "2026-12-20T21:40:55Z"
+    },
+    {
+      "id": "issue-55-ventoinhas-ac",
+      "tipo": "novo",
+      "publico": "usuario",
+      "titulo": "Ventoinhas com A/C pela temperatura do ar, sem precisar de PWM",
+      "descricao": "Com o ar-condicionado ligado, cada ventoinha comum (liga/desliga) pode ter a sua temperatura do ar para entrar: por exemplo, a 1 acima de 20 °C e a 2 só acima de 32 °C. Você escolhe o sensor (temperatura ambiente ou do ar de admissão) e, se ele falhar, as ventoinhas ligam.\nQuem tem sensor de pressão do A/C também pode definir uma pressão que liga as ventoinhas habilitadas com o A/C, mesmo com ar frio ou com o compressor já cortado.\nAs telas foram organizadas: a tela Controle do Ventilador mostra as duas ventoinhas e a proteção térmica, e tudo o que depende do A/C fica em Ventiladores com A/C. As opções novas vêm desligadas.",
+      "mapa": {
+        "impacto": "campos_novos",
+        "campos": [
+          "fanAcByAirTempEnable",
+          "fan1AcOnAirTemp",
+          "fan2AcOnAirTemp",
+          "fanAcPressureOn"
+        ],
+        "acao": ""
+      },
+      "issue": 55,
+      "added_at": "2026-12-13T21:32:58Z"
+    },
+    {
+      "id": "modo-distribuidor",
+      "tipo": "novo",
+      "publico": "usuario",
+      "titulo": "Modo distribuidor para motor com o sensor dentro do distribuidor",
+      "descricao": "Novo modo para motor cujo único sensor de posição fica dentro do distribuidor (Hall ou indutivo), sem roda no virabrequim, como o VW AP com Magneti Marelli 1AVB/1AVP. A ECU usa uma borda de cada janela, a que fica no mesmo ângulo em todas, com bobina única e injeção sempre simultânea. A tela Distribuidor, em Roda Fônica, mostra se o modo está em uso e por quê, e limita o avanço ao que o rotor e a tampa aguentam. Vem desligado, só nas builds de desenvolvimento, e ainda não foi validado em veículo.",
+      "mapa": {
+        "impacto": "campos_novos",
+        "campos": [
+          "distributorMode",
+          "distributorSignal",
+          "distributorEdge",
+          "distributorEdgeAngle",
+          "distributorMaxAdvance",
+          "distributorMaxRetard"
+        ],
+        "acao": ""
+      },
+      "added_at": "2026-12-22T16:27:46Z"
+    },
+    {
+      "id": "bomba-sandero-programacao",
+      "tipo": "melhoria",
+      "publico": "usuario",
+      "titulo": "Bomba do Sandero com botão de programação",
+      "descricao": "A bomba de direção do Sandero recebe o tempo todo as três mensagens de que precisa (0x1F6, 0x2C6 e 0x0C6). A\nversão de testes de 19/12/2026 (ea09d610) não mandava a 0x2C6; quem a instalou deve atualizar. A\nsessão de diagnóstico, que ficava o tempo todo na rede, virou o botão Programar bomba, usado com a\nignição ligada e o motor parado, com o resultado na tela. Em mapas novos a curva da bomba vem com 55 em\ntodas as velocidades; um mapa já salvo mantém a curva que tem.",
+      "mapa": {
+        "impacto": "campos_novos",
+        "campos": [
+          "sanderoPumpSpeedValues"
+        ],
+        "acao": ""
+      },
+      "added_at": "2026-12-19T14:04:31Z"
+    },
+    {
+      "id": "evo-58-menus-can",
+      "tipo": "melhoria",
+      "publico": "usuario",
+      "titulo": "Menus da CAN por rede, com só escuta na primeira tela",
+      "descricao": "O menu CAN começa por Redes CAN: cada rede com o modo, a velocidade, o modo em uso agora e quem a\nusa. Só escuta deixa a ECU apenas receber naquela rede, para ligá-la à rede original do carro. A tela\nmostra o que para de funcionar; o modo novo só vale depois de reiniciar a ECU. Uma rede em só escuta\nnão tenta mais enviar, e a ECU conta por rede os envios barrados. Funções e redes e Avançado da CAN\nreúnem o restante. As calibrações gravadas na ECU continuam como estavam.",
+      "mapa": {
+        "impacto": "nenhum",
+        "campos": [],
+        "acao": ""
+      },
+      "issue": 58,
+      "added_at": "2026-12-29T22:38:23Z"
+    },
+    {
+      "id": "fase-modo-em-uso-na-tela",
+      "tipo": "melhoria",
+      "publico": "usuario",
+      "titulo": "Tela de Fase do motor e modo em uso nos menus",
+      "descricao": "Nova tela Fase do Motor, com a volta do virabrequim do sensor de fase e o motivo quando a fase não está confirmada. As telas de ignição e injeção mostram o modo que a ECU está usando de verdade. As telas de roda fônica seguem a ordem de configuração, e os campos de came por MAP ficaram junto das entradas de came.",
+      "mapa": {
+        "impacto": "nenhum",
+        "campos": [],
+        "acao": ""
+      },
+      "added_at": "2026-12-20T21:40:55Z"
+    },
+    {
+      "id": "menu-sincronismo",
+      "tipo": "melhoria",
+      "publico": "usuario",
+      "titulo": "Tela única de Sincronismo",
+      "descricao": "Nova tela Sincronismo, em Configuração. Você escolhe como a ECU lê o motor (roda fônica com sensor de fase, roda fônica sem sensor de fase ou distribuidor) e a tela mostra só os ajustes dessa escolha, na ordem. O modo distribuidor passa a ser ligado por essa escolha, e o item Distribuidor saiu do menu Roda Fônica. Mapas existentes abrem na leitura que já usavam. Só nas builds de desenvolvimento, e ainda não foi validada em veículo.",
+      "mapa": {
+        "impacto": "convertido",
+        "campos": [
+          "syncLayout",
+          "distributorMode"
+        ],
+        "acao": ""
+      },
+      "added_at": "2026-12-28T13:18:42Z"
+    },
+    {
+      "id": "bomba-sandero-sem-resposta",
+      "tipo": "correcao",
+      "publico": "usuario",
+      "titulo": "Bomba do Sandero recebe sempre o estado atual do motor",
+      "descricao": "Quando ninguém confirmava os pacotes na rede CAN, a ECU repetia sem parar os primeiros que tentou mandar,\ncom o motor ainda desligado, até ser reiniciada. Agora ela descarta os antigos e tenta os atuais. Os\ncomandos da bomba também não dependem mais de ouvir a bomba: saem com a ignição ligada ou o motor girando,\ne o botão Programar bomba tenta falar com ela mesmo sem ouvi-la. Uma ligação ruim ainda precisa ser\ncorrigida: enquanto o contador de erros da CAN subir, os pacotes não estão sendo confirmados.",
+      "mapa": {
+        "impacto": "nenhum",
+        "campos": [],
+        "acao": ""
+      },
+      "added_at": "2026-12-29T23:31:43Z"
+    },
+    {
+      "id": "dwell-bobina-presa",
+      "tipo": "correcao",
+      "publico": "usuario",
+      "titulo": "Limite de dwell não deixa mais cilindro sem centelha após disparar",
+      "descricao": "Quando o limite de dwell disparava, a ECU liberava o combustível de volta com o motor parado, mas a\nbobina continuava desligada até reiniciar a ECU, e o motor voltava falhando. Agora a bobina é\nliberada junto. A variação normal do tempo de carga, até 20% acima do limite, não dispara mais a\nproteção, e um excesso isolado encerra só aquela carga. Excessos repetidos seguem desligando a\nbobina e cortando o combustível. A tela mostra qual bobina passou do limite. Como a carga pode\nchegar a 20% acima do valor configurado, confira se a bobina e o driver aceitam essa folga.",
+      "mapa": {
+        "impacto": "nenhum",
+        "campos": [],
+        "acao": ""
+      },
+      "added_at": "2026-12-20T18:10:40Z"
+    },
+    {
+      "id": "issue-55-ventoinha-pwm-sensor",
+      "tipo": "correcao",
+      "publico": "usuario",
+      "titulo": "Ventoinha PWM com A/C: sensor de ar com falha não reduz mais a ventilação",
+      "descricao": "Com o A/C ligado e o sensor de temperatura do ar com falha ou não instalado, a ventoinha 1 em modo PWM assumia 25 °C e podia girar devagar num dia quente. Agora usa o ponto mais quente da curva de duty mínimo do A/C. Se ela passar a girar mais forte com o A/C ligado, confira se o sensor escolhido na tela Ventiladores com A/C existe no carro.",
+      "mapa": {
+        "impacto": "nenhum",
+        "campos": [],
+        "acao": ""
+      },
+      "issue": 55,
+      "added_at": "2026-12-13T21:32:58Z"
+    },
+    {
+      "id": "revisao-roda-fonica",
+      "tipo": "correcao",
+      "publico": "usuario",
+      "titulo": "Correções na configuração de roda fônica e came",
+      "descricao": "Mudar os intervalos do came agora vale sem reiniciar a ECU. O aviso de came sem sinal passa a aparecer também em rodas simétricas e em motores com sensor só no comando de escape, que agora podem ser configurados na tela. Roda de 6 dentes simétrica só dispara depois de ler o came. Trocar o número de cilindros ou a ordem de ignição vale ao gravar com o motor parado, sem religar a ECU. Motor de cilindros ímpares em centelha perdida não aparece mais como sequencial.",
+      "mapa": {
+        "impacto": "revisar",
+        "campos": [],
+        "acao": "Se usa roda de 6 dentes simétrica no virabrequim, confira se o sensor de fase está configurado, pois sem ele o motor não dispara mais."
+      },
+      "added_at": "2026-12-20T21:40:55Z"
+    },
+    {
+      "id": "ventoinha-ac-segundo-estagio",
+      "tipo": "correcao",
+      "publico": "usuario",
+      "titulo": "Segunda ventoinha do A/C não liga mais abaixo da temperatura escolhida",
+      "descricao": "Com as ventoinhas do A/C pela temperatura do ar, a segunda podia ligar junto com a primeira com o ar\naté 3 °C abaixo do valor dela. Acontecia ao ligar a ECU, depois de uma leitura inválida do sensor ou\nquando o ar tinha esquentado com o A/C desligado. Agora ela só liga acima do valor escolhido, e a folga\nde 3 °C vale apenas para desligar.",
+      "mapa": {
+        "impacto": "nenhum",
+        "campos": [],
+        "acao": ""
+      },
+      "added_at": "2026-12-29T22:38:24Z"
+    }
+  ],
+  "map_diff": {
+    "config_reset": false,
+    "page_size": {
+      "from": 30072,
+      "to": 30072
+    },
+    "added": [],
+    "removed": [],
+    "rescaled": [],
+    "retyped": [],
+    "reshaped": [],
+    "output_channels_moved": false
+  }
+}
